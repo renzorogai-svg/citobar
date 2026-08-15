@@ -1,0 +1,249 @@
+<!DOCTYPE html>  <!--    25/12/2024  -->
+<html lang="en">
+  <head>
+    <title>inicio</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+         <style type="text/css">
+          body{
+            background-color: rgb(203, 203, 203);
+            font-family: Arial;
+            font-size: 15px;
+          }
+          .comandos{
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 60px;
+            background-color: rgb(249, 247, 243);
+            position: fixed;
+                }
+                .vent{
+  background-color: rgb(215, 211, 211);
+  border: 1px solid black;
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgb(52, 101, 235); 
+  width: 200px;
+  height: 90px;
+  position: fixed;
+  top: 30%;
+  left:45%;
+  font-size: 15px;
+  color:black;
+  text-align:center
+}
+.eli{
+    background-color: rgb(249, 247, 243);
+    padding: 3px;
+    width: 70px;
+    border-radius: 1px;
+    box-shadow: 0 0 3px #331e1e; 
+    font-size: 15px;
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+}
+.clr{
+    background-color: rgb(249, 247, 243);
+    padding: 3px;
+    width: 70px;
+    border-radius: 1px;
+    box-shadow: 0 0 3px #331e1e; 
+    font-size: 15px;
+    position: absolute;
+    bottom:10px;
+    right: 15px;
+}      
+          .click{
+            background-color: rgb(207, 206, 203);
+            padding: 0px;
+            width: 50px;
+            height: 25px;      
+            border-radius: 5px;
+            box-shadow: 0 0 10px #331e1e; 
+            font-size: 12px;
+            color:blue;  
+          }
+          .agregar{
+            background-color: rgb(207, 206, 203);
+            text-decoration:none;
+            border: 1px solid black;
+            padding: 7px;
+            width: 50px;
+            height: 15px;      
+            border-radius: 5px;
+            box-shadow: 0 0 5px #331e1e; 
+            font-size: 12px;
+            color: rgb(6, 51, 185);
+            position: fixed;
+            top: 2%;
+            left: 20px;
+          }
+          .eliminar{
+            background-color: rgb(207, 206, 203);
+            border: 1px solid black;
+            padding: 5px;
+            width: 100px;
+            height: 31px;      
+            border-radius: 5px;
+            box-shadow: 0 0 5px #331e1e; 
+            font-size: 12px;
+            color: rgb(6, 51, 185);
+            position: fixed;
+            top: 2%;
+            left:90px;
+          }
+          .tabla{
+            position: fixed;
+            top:10%;
+            left: 5%;
+            width: 100%;
+            height: 100%;
+          
+          }
+          table{
+          width: 90%;
+          background-color:white; 
+          border: 2px solid rgb(124, 112, 112);   /* lineas internas */
+          box-shadow: 0 0 5px #331e1e; 
+
+       
+
+          }
+          th{
+          font-size: 15px;
+          color:blue;
+          }
+          td{
+           /* min-width: 80px;*/
+           padding-top: 10px;  
+           padding-bottom: 5px;
+           padding-left:3px; 
+           padding-right: 3px; 
+
+          border-top: 1px solid rgb(187, 174, 174);   /* lineas internas */
+          }
+          </style>
+        <script type="text/javascript">
+/********************* contadot de 1 seg. **************/
+let cont = 0;          
+function incremento(){
+console.log(cont);
+cont++;
+ if(cont == 2){
+  cont = 0;
+  traerTabla();
+ }                   
+incrementoID = setTimeout(incremento, 1000);
+}
+let incrementoID = setTimeout(incremento, 1000);    
+/*********************funcion Ajax para traer tabla******/
+function traerTabla()
+{
+  var dato = $.ajax({
+    type:"POST",
+    url:'inicio_ajax.php',
+    dataType:'text',
+    async:false
+    }).responseText;
+document.getElementById("mostrar").innerHTML = dato;
+}
+/********************************************************/
+function mesa(Id)
+{
+var dataen = 'Id='+Id;
+$.ajax({
+      type:"POST",
+      url:'insert_reserva.php',
+      data: dataen,
+   });
+      return false;
+}
+/********************************************************/
+function dialogo(Id)
+{
+var audio = new Audio("click.mp3"); 
+audio.play()    
+
+var dataenv = 'Id='+Id;
+var dato2 = $.ajax({
+    type:"POST",
+    url:'ventana2_ajax.php',
+    dataType:'text',
+    data:dataenv,
+    async:false
+    }).responseText;
+document.getElementById("ventana").innerHTML = dato2;
+}
+/********************************************************/
+function dialogo2()
+{
+var audio = new Audio("click.mp3"); 
+audio.play()    
+var todo='todo';
+var dataenv = 'todo='+todo;
+var dato2 = $.ajax({
+    type:"POST",
+    url:'ventana3_ajax.php',
+    dataType:'text',
+    data:dataenv,
+    async:false
+    }).responseText;
+document.getElementById("ventana").innerHTML = dato2;
+}
+/*---------------------------------------------------------*/
+function eliminar(Id)
+{
+var audio = new Audio("click.mp3"); 
+audio.play()    
+
+var dataenv = 'Id='+Id;
+$.ajax({
+      type:"POST",
+      url:'eliminar_evento.php',
+      data: dataenv,
+   });
+  var dato='';
+  document.getElementById("ventana").innerHTML = dato;
+ return false;
+}
+/*---------------------------------------------------------*/
+function resetear(todo)
+{
+console.log(todo);
+
+var audio = new Audio("click.mp3"); 
+audio.play()    
+
+var dataenv = 'todo='+todo;
+$.ajax({
+      type:"POST",
+      url:'eliminar_evento.php',
+      data: dataenv,
+   });
+  var dato='';
+  document.getElementById("ventana").innerHTML = dato;
+ return false;
+}
+
+
+
+</script>
+</head>
+  <body>
+        <div class="comandos">
+           <a class ="agregar" href='evento_agregar.php'>Agregar</a>  
+       
+           <a><button class="eliminar" onclick="dialogo2()">Eliminat todo</button></a>
+
+        </div>
+      <div class="tabla"> 
+        <section  id="mostrar">
+        </section>
+      </div> 
+      <section  id="ventana">
+      </section>
+  </body>
+</html>
