@@ -17,6 +17,10 @@ class ReservaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             realizar_reserva(Cliente(nombre=" ", contacto="+51 999"), mesa=1, silla=1)
 
+    def test_falla_si_falta_contacto(self):
+        with self.assertRaises(ValueError):
+            realizar_reserva(Cliente(nombre="Ana", contacto=" "), mesa=1, silla=1)
+
     def test_falla_si_mesa_o_silla_no_validas(self):
         cliente = Cliente(nombre="Luis", contacto="+51 888")
         with self.assertRaises(ValueError):
